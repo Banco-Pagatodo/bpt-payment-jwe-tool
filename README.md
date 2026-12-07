@@ -29,7 +29,9 @@ Para equipos integradores que necesitan preparar mensajes cifrados para el banco
 
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Gobierno del repositorio](.github/governance.yml)
-
+- [Comunicaciones](docs/COMMUNICATIONS.md)
+- [Infraestructura](docs/INFRASTRUCTURE.md)
+- [Dependencias](docs/DEPENDENCIES.md)
 ## SetUp
 
 **Prerrequisitos:** SDK de .NET compatible con uno de los destinos del proyecto y las dependencias NuGet declaradas.

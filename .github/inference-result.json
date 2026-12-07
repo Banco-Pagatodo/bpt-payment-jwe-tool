@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "repository": "Banco-Pagatodo/bpt-payment-jwe-tool",
+  "repository_name": "clone-bpt-payment-jwe-tool",
+  "detected_technology": "dotnet",
+  "inference_methods": [
+    "appsettings.json",
+    "launchSettings.json"
+  ],
+  "inference_confidence": 0.95,
+  "environments": {
+    "development": {
+      "name": "development",
+      "api_endpoints": [],
+      "databases": [],
+      "applications": [],
+      "external_services": [],
+      "compute": {
+        "region": null,
+        "type": null,
+        "vpc": null
+      }
+    }
+  },
+  "internal_dependencies": [],
+  "package_dependencies": [
+    {
+      "name": "Microsoft.Extensions.Configuration",
+      "version": "8.0.0",
+      "ecosystem": "NuGet",
+      "scope": "Declarada",
+      "evidence": "BPT.JWE.Tool.csproj"
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Binder",
+      "version": "8.0.0",
+      "ecosystem": "NuGet",
+      "scope": "Declarada",
+      "evidence": "BPT.JWE.Tool.csproj"
+    },
+    {
+      "name": "Microsoft.Extensions.Configuration.Json",
+      "version": "8.0.0",
+      "ecosystem": "NuGet",
+      "scope": "Declarada",
+      "evidence": "BPT.JWE.Tool.csproj"
+    },
+    {
+      "name": "Microsoft.IdentityModel.JsonWebTokens",
+      "version": "6.31.0",
+      "ecosystem": "NuGet",
+      "scope": "Declarada",
+      "evidence": "BPT.JWE.Tool.csproj"
+    },
+    {
+      "name": "Microsoft.IdentityModel.Tokens",
+      "version": "6.31.0",
+      "ecosystem": "NuGet",
+      "scope": "Declarada",
+      "evidence": "BPT.JWE.Tool.csproj"
+    },
+    {
+      "name": "System.CommandLine",
+      "version": "2.0.0-beta4.22272.1",
+      "ecosystem": "NuGet",
+      "scope": "Declarada",
+      "evidence": "BPT.JWE.Tool.csproj"
+    }
+  ],
+  "observed_http_dependencies": [],
+  "declared_databases": [],
+  "database_schema": [],
+  "database_references": [],
+  "declared_database_names": [],
+  "database_relationships": [],
+  "configuration_variables": [],
+  "database_configuration": [],
+  "deployment_workflows": [],
+  "metadata": {
+    "domain": "general",
+    "tier": 3,
+    "criticality": null
+  },
+  "quality": {
+    "undetected_fields": [],
+    "warnings": [],
+    "inference_gaps": []
+  },
+  "inference": {
+    "inferred_at": "2026-12-07T20:26:53.758323Z",
+    "duration_ms": 13,
+    "source_branch": "main",
+    "source_revision": "2845bc6fd15f9947d3be4917c683ffdb59c37afe"
+  }
+}
