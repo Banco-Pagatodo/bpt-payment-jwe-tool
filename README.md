@@ -1,168 +1,62 @@
-# BPT JWE Tool
+<!-- documentation-engine:start -->
+# BPT JWE Tool <!-- platform-brand:start --><img align="right" src="docs/assets/platform-pagatodo-logo.png" alt="Banco PagaTodo" width="96" height="96"><!-- platform-brand:end -->
 
-Herramienta de línea de comandos (CLI) para cifrar y descifrar mensajes JWE para los servicios de Cash-In y Cash-Out del Banco PagaTodo.
+## Resumen Ejecutivo
 
-## Características
+Herramienta de línea de comandos para preparar mensajes JWE dirigidos a los servicios de Cash-In y Cash-Out y procesar mensajes JWE recibidos. Permite generar pares de llaves, configurar los datos del cliente y cifrar o descifrar mensajes; el intercambio con los servicios bancarios ocurre fuera de la herramienta.
 
-- 🔐 **Cifrado de requests**: Cifra mensajes JSON para enviarlos al banco de forma segura
-- 🔓 **Descifrado de responses**: Descifra las respuestas JWE recibidas del banco
-- 🔑 **Generación de llaves**: Genera pares de llaves RSA y ECDSA automáticamente
-- ⚙️ **Configuración simple**: Gestión fácil de llaves y credenciales
-- 🌍 **Multi-ambiente**: Soporte para Development y Production
+### Para Quién Es
 
-## Instalación
+Para equipos integradores que necesitan preparar mensajes cifrados para el banco o procesar respuestas recibidas.
 
-### Requisitos
+## Funcionalidades
 
-- .NET 8.0 SDK o superior (.NET 10 también soportado)
-- Sistema operativo: Windows, Linux, o macOS
+- Generar pares de llaves RSA y ECDSA y guardarlos en un directorio indicado.
+- Configurar el identificador del cliente y las rutas de sus llaves y las llaves públicas bancarias.
+- Cifrar un archivo JSON y guardar el mensaje JWE resultante o mostrarlo en la consola.
+- Descifrar un mensaje JWE recibido y guardar el contenido o mostrarlo en la consola.
 
-> **Nota para usuarios de WSL/Ubuntu**: Si tienes .NET 10 instalado, usa `-f net10.0` en los comandos `dotnet run`. Ver [WSL_GUIDE.md](WSL_GUIDE.md) para detalles.
+## Referencia Técnica
 
-### Como herramienta global .NET
+| Categoría | Tecnología / framework | Versión demostrada | Uso principal |
+| --- | --- | --- | --- |
+| Lenguaje | C# | No declarada | Implementación de la herramienta |
+| Runtime | .NET | `net8.0` y `net10.0` como destinos del proyecto | Ejecución y empaquetado |
+| Interfaz CLI | System.CommandLine | `2.0.0-beta4.22272.1` | Definición de comandos y opciones |
+| JWE | Microsoft.IdentityModel.JsonWebTokens | `6.31.0` | Creación y validación de tokens |
 
-```bash
+### Documentación
+
+- [Arquitectura](docs/ARCHITECTURE.md)
+- [Gobierno del repositorio](.github/governance.yml)
+
+## SetUp
+
+**Prerrequisitos:** SDK de .NET compatible con uno de los destinos del proyecto y las dependencias NuGet declaradas.
+
+### Configuración
+
+Genera las llaves del cliente en un directorio local protegido:
+
+```sh
+dotnet run -- generate-keys --output-dir ./keys
+```
+
+El comando `configure` requiere un identificador de cliente, las rutas a las llaves privadas del cliente y las llaves públicas del banco. Su opción `--environment` acepta `Development` o `Production` y usa `Development` si no se especifica. No incluyas llaves privadas ni credenciales en el repositorio.
+
+Los comandos de cifrado y descifrado cargan `appsettings.json` y `appsettings.{environment}.json`. `configure` guarda la configuración en el archivo específico del ambiente; verifica que ambos archivos requeridos estén disponibles antes de cifrar o descifrar.
+
+### Instalación Y Ejecución
+
+Para crear el paquete local e instalar la herramienta globalmente desde el directorio configurado:
+
+```sh
 dotnet pack
 dotnet tool install --global --add-source ./nupkg BPT.JWE.Tool
 ```
 
-### Desde el código fuente
+Los comandos disponibles son `generate-keys`, `configure`, `encrypt` y `decrypt`. Para cifrar, `encrypt` recibe `--input` y puede recibir `--output`; para descifrar, `decrypt` recibe `--input` y puede recibir `--output`. Ambos aceptan `--environment`.
 
-```bash
-dotnet build
-dotnet run -- [comando]
-```
-
-## Configuración Inicial
-
-### Paso 1: Generar llaves (si aún no las tiene)
-
-```bash
-bpt-jwe generate-keys --output-dir ./my-keys
-```
-
-Esto generará:
-- `client-rsa-private.pem` - Llave privada RSA (GUARDAR DE FORMA SEGURA)
-- `client-rsa-public.pem` - Llave pública RSA (ENVIAR AL BANCO)
-- `client-ecdsa-private.pem` - Llave privada ECDSA (GUARDAR DE FORMA SEGURA)
-- `client-ecdsa-public.pem` - Llave pública ECDSA (ENVIAR AL BANCO)
-
-### Paso 2: Obtener las llaves públicas del banco
-
-Solicite al banco:
-- Llave pública RSA del banco
-- Llave pública ECDSA del banco
-
-### Paso 3: Configurar la herramienta
-
-```bash
-bpt-jwe configure \
-  --client-id "YOUR_CLIENT_ID" \
-  --client-rsa-private "./my-keys/client-rsa-private.pem" \
-  --client-ecdsa-private "./my-keys/client-ecdsa-private.pem" \
-  --bank-rsa-public "./bank-keys/bank-rsa-public.pem" \
-  --bank-ecdsa-public "./bank-keys/bank-ecdsa-public.pem" \
-  --environment Development
-```
-
-## Uso
-
-### Cifrar un request para Cash-In
-
-```bash
-bpt-jwe encrypt \
-  --input ./Examples/cashin-request.json \
-  --output ./cashin-encrypted.txt \
-  --environment Development
-```
-
-### Cifrar un request para Cash-Out
-
-```bash
-bpt-jwe encrypt \
-  --input ./Examples/cashout-request.json \
-  --output ./cashout-encrypted.txt \
-  --environment Development
-```
-
-### Descifrar una respuesta del banco
-
-```bash
-bpt-jwe decrypt \
-  --input ./bank-response.txt \
-  --output ./response-decrypted.json \
-  --environment Development
-```
-
-O directamente desde el JWE:
-
-```bash
-bpt-jwe decrypt \
-  --input "eyJhbGciOiJFUzI1NiIsImVuYyI6IkEyNTZDQkMtSFM1MTIiLCJ0eXAiOiJKV1QifQ..." \
-  --environment Development
-```
-
-## Estructura del JWE
-
-### Request (Cliente → Banco)
-
-El cliente cifra el payload con:
-- **Algoritmo de cifrado**: RSA-OAEP (con llave pública RSA del banco)
-- **Algoritmo de contenido**: AES256-CBC-HMAC-SHA512
-- **Algoritmo de firma**: ECDSA-SHA256 (con llave privada ECDSA del cliente)
-- **Issuer**: ClientId
-- **Audience**: "PagaTodo"
-
-### Response (Banco → Cliente)
-
-El banco cifra el payload con:
-- **Algoritmo de cifrado**: RSA-OAEP (con llave pública RSA del cliente)
-- **Algoritmo de contenido**: AES256-CBC-HMAC-SHA512
-- **Algoritmo de firma**: ECDSA-SHA256 (con llave privada ECDSA del banco)
-- **Issuer**: "PagaTodo"
-- **Audience**: ClientId
-
-## Endpoints Soportados
-
-- `/bpt/cash-in` - Crear referencias de cobro
-- `/bpt/cash-out` - Realizar pagos o transferencias
-
-## Seguridad
-
-⚠️ **IMPORTANTE**:
-
-1. **NUNCA** comparta sus llaves privadas
-2. **NUNCA** haga commit de las llaves privadas en Git
-3. Guarde las llaves privadas en un lugar seguro (idealmente un gestor de secretos)
-4. Las llaves públicas SÍ deben compartirse con el banco
-5. Use diferentes llaves para Development y Production
-
-## Ejemplos de Payloads
-
-Consulte la carpeta `Examples/` para ver:
-- `cashin-request.json` - Ejemplo de request para Cash-In
-- `cashout-request.json` - Ejemplo de request para Cash-Out
-
-## Troubleshooting
-
-### Error: "La configuración del cliente no es válida"
-
-Asegúrese de haber ejecutado el comando `configure` con todos los parámetros requeridos.
-
-### Error: "Token inválido"
-
-- Verifique que las llaves públicas del banco sean correctas
-- Verifique que su Client-ID esté correctamente configurado
-- Verifique que el JWE no haya expirado (validez de 1 hora)
-
-### Error al leer archivos PEM
-
-Verifique que las rutas a los archivos de llaves sean correctas y que los archivos estén en formato PEM válido.
-
-## Soporte
-
-Para soporte técnico, contacte al equipo de integración del Banco PagaTodo.
-
-## Licencia
-
-© 2025 Banco PagaTodo. Todos los derechos reservados.
+## Cobertura del perfil ligero
+Revisión: `e6b6b6caeb626beffe6ba09e2c0bff23fdc6b96c`. Archivos incluidos: 9 de 20 en inventario.
+<!-- documentation-engine:end -->

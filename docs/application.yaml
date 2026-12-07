@@ -1,0 +1,281 @@
+application: 1.0.0
+kind: application-services
+info:
+  title: bpt-payment-jwe-tool application services
+  description: Catalogo corporativo de servicios internos observados por analisis estatico. No es un contrato
+    HTTP, de mensajeria ni una especificacion estandar OpenAPI. Los nombres y firmas no acreditan comportamiento
+    ejecutado ni proposito funcional.
+services:
+- id: BPT_JWE_Tool.Services.JweService
+  name: JweService
+  namespace: BPT_JWE_Tool.Services
+  language: csharp
+  kind: application-service
+  classification: service-name-convention
+  base_types: []
+  dependencies:
+  - name: clientData
+    type: ClientData
+  operations:
+  - id: BPT_JWE_Tool.Services.JweService.EncryptRequest(string)
+    name: EncryptRequest
+    return_type: string
+    async: false
+    parameters:
+    - name: jsonPayload
+      type: string
+    calls:
+    - member: IsValid
+      receiver: _clientData
+      provenance:
+      - path: Services/JweService.cs
+        line: 20
+      receiver_type: ClientData
+    - member: Create
+      receiver: RSA
+      provenance:
+      - path: Services/JweService.cs
+        line: 25
+    - member: Create
+      receiver: ECDsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 26
+    - member: ImportFromPem
+      receiver: requestEncryptionKey
+      provenance:
+      - path: Services/JweService.cs
+        line: 28
+    - member: ImportFromPem
+      receiver: requestSigningKey
+      provenance:
+      - path: Services/JweService.cs
+        line: 29
+    - member: ExportParameters
+      receiver: requestEncryptionKey
+      provenance:
+      - path: Services/JweService.cs
+        line: 31
+    - member: AddHours
+      receiver: DateTimeOffset.Now
+      provenance:
+      - path: Services/JweService.cs
+        line: 41
+    exceptions: []
+    mappings: []
+    provenance:
+    - path: Services/JweService.cs
+      line: 18
+  - id: BPT_JWE_Tool.Services.JweService.DecryptResponse(string)
+    name: DecryptResponse
+    return_type: Task<string>
+    async: true
+    parameters:
+    - name: jweToken
+      type: string
+    calls:
+    - member: IsValid
+      receiver: _clientData
+      provenance:
+      - path: Services/JweService.cs
+        line: 52
+      receiver_type: ClientData
+    - member: Create
+      receiver: RSA
+      provenance:
+      - path: Services/JweService.cs
+        line: 57
+    - member: Create
+      receiver: ECDsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 58
+    - member: ImportFromPem
+      receiver: responseEncryptionKey
+      provenance:
+      - path: Services/JweService.cs
+        line: 60
+    - member: ImportFromPem
+      receiver: responseSigningKey
+      provenance:
+      - path: Services/JweService.cs
+        line: 61
+    - member: Create
+      receiver: ECDsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 64
+    - member: ExportParameters
+      receiver: responseSigningKey
+      provenance:
+      - path: Services/JweService.cs
+        line: 64
+    - member: ValidateTokenAsync
+      receiver: handler
+      provenance:
+      - path: Services/JweService.cs
+        line: 82
+    - member: TryGetValue
+      receiver: validationResult.Claims
+      provenance:
+      - path: Services/JweService.cs
+        line: 91
+    exceptions: []
+    mappings:
+    - result_type: TokenValidationParameters
+      fields:
+      - target: RequireAudience
+        source: 'true'
+      - target: RequireExpirationTime
+        source: 'true'
+      - target: ValidateIssuer
+        source: 'true'
+      - target: ValidateAudience
+        source: 'true'
+      - target: ValidateIssuerSigningKey
+        source: 'true'
+      - target: ValidateLifetime
+        source: 'true'
+      - target: ValidAudience
+        source: _clientData.ClientId
+      - target: TokenDecryptionKey
+        source: privateDecryptionKey
+      - target: IssuerSigningKey
+        source: publicVerificationKey
+    provenance:
+    - path: Services/JweService.cs
+      line: 50
+  - id: BPT_JWE_Tool.Services.JweService.GenerateRsaKeyPair(string,string)
+    name: GenerateRsaKeyPair
+    return_type: void
+    async: false
+    parameters:
+    - name: privateKeyPath
+      type: string
+    - name: publicKeyPath
+      type: string
+    calls:
+    - member: Create
+      receiver: RSA
+      provenance:
+      - path: Services/JweService.cs
+        line: 101
+    - member: ExportRSAPrivateKeyPem
+      receiver: rsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 103
+    - member: ExportRSAPublicKeyPem
+      receiver: rsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 104
+    - member: WriteAllText
+      receiver: File
+      provenance:
+      - path: Services/JweService.cs
+        line: 106
+    - member: WriteAllText
+      receiver: File
+      provenance:
+      - path: Services/JweService.cs
+        line: 107
+    - member: WriteLine
+      receiver: Console
+      provenance:
+      - path: Services/JweService.cs
+        line: 109
+    - member: WriteLine
+      receiver: Console
+      provenance:
+      - path: Services/JweService.cs
+        line: 110
+    - member: WriteLine
+      receiver: Console
+      provenance:
+      - path: Services/JweService.cs
+        line: 111
+    exceptions: []
+    mappings: []
+    provenance:
+    - path: Services/JweService.cs
+      line: 99
+  - id: BPT_JWE_Tool.Services.JweService.GenerateEcdsaKeyPair(string,string)
+    name: GenerateEcdsaKeyPair
+    return_type: void
+    async: false
+    parameters:
+    - name: privateKeyPath
+      type: string
+    - name: publicKeyPath
+      type: string
+    calls:
+    - member: Create
+      receiver: ECDsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 116
+    - member: ExportECPrivateKeyPem
+      receiver: ecdsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 118
+    - member: ExportSubjectPublicKeyInfoPem
+      receiver: ecdsa
+      provenance:
+      - path: Services/JweService.cs
+        line: 119
+    - member: WriteAllText
+      receiver: File
+      provenance:
+      - path: Services/JweService.cs
+        line: 121
+    - member: WriteAllText
+      receiver: File
+      provenance:
+      - path: Services/JweService.cs
+        line: 122
+    - member: WriteLine
+      receiver: Console
+      provenance:
+      - path: Services/JweService.cs
+        line: 124
+    - member: WriteLine
+      receiver: Console
+      provenance:
+      - path: Services/JweService.cs
+        line: 125
+    - member: WriteLine
+      receiver: Console
+      provenance:
+      - path: Services/JweService.cs
+        line: 126
+    exceptions: []
+    mappings: []
+    provenance:
+    - path: Services/JweService.cs
+      line: 114
+  provenance:
+  - path: Services/JweService.cs
+    line: 9
+coverage:
+  supported_languages:
+  - csharp
+  analyzed_files: 4
+  syntax_error_files: 1
+  total_services: 1
+  included_services: 1
+  omitted_budget: 0
+  total_operations: 4
+  included_operations: 4
+  omitted_operations: 0
+  discovery_incomplete: false
+  incomplete: true
+limitations:
+- Se seleccionan clases C# cuyo nombre termina en Service; la clasificacion es por convencion.
+- Solo se incluyen metodos publicos declarados; no se resuelven metodos heredados ni ejecucion dinamica.
+- Las llamadas no constituyen un grafo de ejecucion ni garantizan que todas las ramas se ejecuten.
+- Los mapeos registran referencias de campos, no valores ni datos personales.
+- Las excepciones describen catch y throw explicitos, no garantias de manejo de errores.
+- Una lista vacia o parcial no demuestra ausencia de servicios internos.
+x-documentation-generated: true

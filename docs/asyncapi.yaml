@@ -1,0 +1,10 @@
+asyncapi: 3.0.0
+info:
+  title: bpt-payment-jwe-tool event API
+  version: unspecified
+  description: No se encontro un contrato AsyncAPI declarado en la evidencia disponible. Canales vacios
+    no demuestran ausencia de mensajeria en el sistema.
+defaultContentType: application/json
+channels: {}
+operations: {}
+x-documentation-generated: true

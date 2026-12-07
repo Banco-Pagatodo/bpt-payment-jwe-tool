@@ -1,0 +1,20 @@
+openapi: 3.1.0
+info:
+  title: bpt-payment-jwe-tool HTTP API
+  version: unspecified
+  description: Version contractual no declarada. Este artefacto se genera desde operaciones operaciones
+    HTTP observadas con evidencia estatica; las llamadas consumidas no garantizan el contrato del backend.
+    No infiere servidores, seguridad ni esquemas de solicitud o respuesta. No se encontro evidencia suficiente
+    de operaciones HTTP observadas y resolubles; esto no demuestra ausencia de API ni de llamadas de cliente.
+paths: {}
+x-documentation-generated: true
+x-documentation-discovery:
+  records-received: 0
+  operations-included: 0
+  records-omitted: 0
+  records-deduplicated: 0
+  contract-files-examined: 8
+  contract-errors: 0
+  contract-unresolved: 0
+  http-inventory-incomplete: false
+  incomplete: false
