@@ -87,9 +87,9 @@
     "inference_gaps": []
   },
   "inference": {
-    "inferred_at": "2026-12-07T20:26:53.758323Z",
+    "inferred_at": "2026-12-09T16:14:33.815985Z",
     "duration_ms": 13,
     "source_branch": "main",
-    "source_revision": "2845bc6fd15f9947d3be4917c683ffdb59c37afe"
+    "source_revision": "790686de59c790132f9cb0c33801b1323a415d24"
   }
 }

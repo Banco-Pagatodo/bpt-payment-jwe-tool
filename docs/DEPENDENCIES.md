@@ -1,6 +1,6 @@
 # 🔗 Dependencies Graph
 
-**Generated:** 2026-12-07T20:26:53.764241  
+**Generated:** 2026-12-09T16:14:33.822086  
 **Repository:** Banco-Pagatodo/bpt-payment-jwe-tool  
 
 Evidencia estática: declaraciones y referencias no acreditan uso, conexión ni ejecución efectiva.

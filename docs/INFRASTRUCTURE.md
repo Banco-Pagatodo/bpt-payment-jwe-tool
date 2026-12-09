@@ -1,6 +1,6 @@
 # 🏗️ Infrastructure Documentation
 
-**Generated:** 2026-12-07T20:26:53.764241  
+**Generated:** 2026-12-09T16:14:33.822086  
 **Technology:** dotnet  
 **Repository:** Banco-Pagatodo/bpt-payment-jwe-tool  
 **Domains:** general  

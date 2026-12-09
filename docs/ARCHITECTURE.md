@@ -15,3 +15,9 @@ BPT JWE Tool es una herramienta de consola para generar llaves y preparar o proc
 | [Contrato de eventos (AsyncAPI)](asyncapi.yaml) | Contrato de mensajería declarado y validado |
 | [Servicios de aplicación](application.yaml) | Catálogo generado de servicios internos |
 <!-- documentation-engine:end -->
+
+## Infraestructura y dependencias
+
+- [Comunicaciones](COMMUNICATIONS.md)
+- [Infraestructura y datos](INFRASTRUCTURE.md)
+- [Dependencias](DEPENDENCIES.md)
