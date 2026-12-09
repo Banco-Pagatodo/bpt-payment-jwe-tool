@@ -1,9 +1,7 @@
 <!-- documentation-engine:start -->
 # Arquitectura de BPT JWE Tool <!-- platform-brand:start --><img align="right" src="assets/platform-pagatodo-logo.png" alt="Banco PagaTodo" width="96" height="96"><!-- platform-brand:end -->
 
-La herramienta es una aplicación de consola .NET para generar llaves y procesar mensajes JWE. El usuario invoca comandos locales; el envío y la recepción de mensajes con los servicios bancarios no forman parte del transporte demostrado. Las páginas siguientes describen la estructura observada, los flujos locales y los límites operativos.
-
-Proposito, capacidades y uso: [README](../README.md).
+BPT JWE Tool es una herramienta de consola para generar llaves y preparar o procesar mensajes JWE mediante archivos y configuración locales. El intercambio con los servicios bancarios no forma parte del flujo de red demostrado aquí. Las páginas siguientes describen la estructura, los módulos y los límites operativos observados.
 
 ## Índice
 
@@ -17,9 +15,3 @@ Proposito, capacidades y uso: [README](../README.md).
 | [Contrato de eventos (AsyncAPI)](asyncapi.yaml) | Contrato de mensajería declarado y validado |
 | [Servicios de aplicación](application.yaml) | Catálogo generado de servicios internos |
 <!-- documentation-engine:end -->
-
-## Infraestructura y dependencias
-
-- [Comunicaciones](COMMUNICATIONS.md)
-- [Infraestructura y datos](INFRASTRUCTURE.md)
-- [Dependencias](DEPENDENCIES.md)

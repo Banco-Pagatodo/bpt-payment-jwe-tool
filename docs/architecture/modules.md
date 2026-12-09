@@ -3,26 +3,26 @@
 
 [Volver a arquitectura](../ARCHITECTURE.md) | [README](../../README.md)
 
-## Módulos y flujos
+## Modulos Y Flujos
 
-| Módulo | Responsabilidad | Flujos |
+| Modulo | Responsabilidad | Flujos |
 | --- | --- | --- |
-| [MOD-01 Operación CLI](#mod-01-operacion-cli) | Coordinar comandos locales para llaves, configuración y mensajes JWE | [FLOW-01 Generar llaves](#flow-01-generar-llaves), [FLOW-02 Configurar cliente](#flow-02-configurar-cliente), [FLOW-03 Cifrar mensaje](#flow-03-cifrar-mensaje), [FLOW-04 Descifrar mensaje](#flow-04-descifrar-mensaje) |
+| [MOD-01 Operación de consola](#mod-01-operacion-de-consola) | Coordinar operaciones locales para generar llaves, configurar el cliente y procesar mensajes JWE | [FLOW-01 Generar llaves](#flow-01-generar-llaves), [FLOW-02 Configurar cliente](#flow-02-configurar-cliente), [FLOW-03 Cifrar mensaje](#flow-03-cifrar-mensaje), [FLOW-04 Descifrar mensaje](#flow-04-descifrar-mensaje) |
 
-## MOD-01 Operación CLI
+## MOD-01 - Operación de consola
 
 Agrupa los comandos locales y el procesamiento que estos solicitan. Los resultados se muestran en consola o se guardan en rutas locales indicadas por el usuario.
 
-### Flujos del módulo
+### Flujos Del Modulo
 
 | Flujo | Disparador | Resultado |
 | --- | --- | --- |
 | [FLOW-01 Generar llaves](#flow-01-generar-llaves) | El usuario solicita generar llaves | Pares RSA y ECDSA guardados en el directorio indicado |
 | [FLOW-02 Configurar cliente](#flow-02-configurar-cliente) | El usuario proporciona opciones de configuración | Archivo de configuración del ambiente seleccionado |
-| [FLOW-03 Cifrar mensaje](#flow-03-cifrar-mensaje) | El usuario solicita cifrar un archivo JSON | Mensaje JWE mostrado o guardado |
-| [FLOW-04 Descifrar mensaje](#flow-04-descifrar-mensaje) | El usuario proporciona un JWE o una ruta de entrada | Contenido descifrado mostrado o guardado |
+| [FLOW-03 Cifrar mensaje](#flow-03-cifrar-mensaje) | El usuario solicita cifrar un JSON | Mensaje JWE mostrado o guardado localmente |
+| [FLOW-04 Descifrar mensaje](#flow-04-descifrar-mensaje) | El usuario proporciona un JWE o una entrada de archivo | Contenido obtenido, mostrado o guardado localmente |
 
-### FLOW-01 Generar llaves
+### FLOW-01 - Generar llaves
 
 **Objetivo:** Crear pares de llaves RSA y ECDSA para la configuración del cliente.
 
@@ -43,24 +43,24 @@ sequenceDiagram
     CLI-->>Usuario: Informa la ubicación de las llaves
 ```
 
-#### Reglas de negocio
+#### Reglas De Negocio
 
-- RN-01: El comando genera un par RSA y un par ECDSA.
-- RN-02: Si no se indica directorio, se utiliza `./keys`.
+- RN-01: La operación genera un par RSA y un par ECDSA.
+- RN-02: Si no se indica directorio de salida, se utiliza `./keys`.
 
-#### Excepciones y casos alternativos
+#### Excepciones Y Casos Alternativos
 
-| Condición | Manejo observable | Resultado |
+| Condicion | Manejo observable | Resultado |
 | --- | --- | --- |
-| Falla la generación o escritura de llaves | El comando captura la excepción e informa el error | No se confirma la generación |
+| Falla la generación o escritura de llaves | Se informa el error en la consola | No se confirma la generación |
 
-### FLOW-02 Configurar cliente
+### FLOW-02 - Configurar cliente
 
 **Objetivo:** Guardar el identificador del cliente y las rutas de las llaves necesarias para las operaciones JWE.
 
-**Entrada y precondiciones:** Se requieren un identificador, las rutas a dos llaves privadas del cliente y las rutas a dos llaves públicas del banco. El ambiente acepta `Development` o `Production`; por defecto se usa `Development`.
+**Entrada y precondiciones:** Se requiere un identificador, las rutas de dos llaves privadas del cliente y las rutas de dos llaves públicas del banco. Si se omite el ambiente, se usa `Development`; el selector distingue `Production` para guardar la configuración de ese ambiente.
 
-**Resultado:** Se serializa la configuración en el archivo asociado al ambiente seleccionado.
+**Resultado:** Se guarda la configuración en el archivo asociado al ambiente seleccionado.
 
 #### Secuencia
 
@@ -69,28 +69,28 @@ sequenceDiagram
     actor Usuario
     participant CLI as Herramienta de consola
     participant FS as Sistema de archivos local
-    Usuario->>CLI: Proporciona identificador, rutas y ambiente
+    Usuario->>CLI: Proporciona identificador, rutas de llaves y ambiente
     CLI->>CLI: Construye la configuración del cliente
     CLI->>FS: Escribe el archivo del ambiente seleccionado
     CLI-->>Usuario: Informa el archivo escrito
 ```
 
-#### Reglas de negocio
+#### Reglas De Negocio
 
-- RN-01: El comando exige los valores de las opciones de identificador y rutas de llaves.
-- RN-02: Si no se indica ambiente, selecciona `Development`.
+- RN-01: La operación requiere el identificador y las rutas de llaves.
+- RN-02: Si no se indica ambiente, se selecciona `Development`.
 
-#### Excepciones y casos alternativos
+#### Excepciones Y Casos Alternativos
 
-No se observan rutas alternativas explícitas para errores de escritura de la configuración.
+No comprobable con la evidencia disponible para errores específicos de escritura de la configuración.
 
-### FLOW-03 Cifrar mensaje
+### FLOW-03 - Cifrar mensaje
 
-**Objetivo:** Cifrar un JSON de entrada para producir un mensaje destinado al intercambio con el banco.
+**Objetivo:** Preparar un mensaje JWE a partir de un archivo JSON para el intercambio externo.
 
-**Entrada y precondiciones:** Archivos de configuración requeridos, llaves disponibles y un archivo JSON de entrada. La salida puede especificarse como archivo.
+**Entrada y precondiciones:** Archivo JSON de entrada, configuración del ambiente y llaves disponibles. Se puede indicar una ruta de salida.
 
-**Resultado:** Se genera un mensaje JWE que se guarda en la ruta indicada o se muestra en consola.
+**Resultado:** El mensaje JWE se guarda en la ruta indicada o se muestra en la consola.
 
 #### Secuencia
 
@@ -100,11 +100,11 @@ sequenceDiagram
     participant CLI as Herramienta de consola
     participant FS as Sistema de archivos local
     participant JWE as Procesamiento JWE
-    Usuario->>CLI: Solicita cifrado con archivo de entrada
-    CLI->>FS: Lee configuración y archivos de llaves
-    CLI->>CLI: Comprueba que los datos requeridos estén presentes
+    Usuario->>CLI: Solicita cifrado e indica un archivo de entrada
+    CLI->>FS: Lee la configuración y las llaves
+    CLI->>CLI: Comprueba los datos requeridos
     CLI->>FS: Lee el JSON de entrada
-    CLI->>JWE: Solicita crear el mensaje JWE
+    CLI->>JWE: Solicita preparar el mensaje JWE
     alt Se indicó una ruta de salida
         CLI->>FS: Guarda el mensaje JWE
     else No se indicó una ruta de salida
@@ -112,26 +112,26 @@ sequenceDiagram
     end
 ```
 
-#### Reglas de negocio
+#### Reglas De Negocio
 
-- RN-01: El procesamiento requiere que los valores de configuración del cliente estén presentes.
-- RN-02: La salida se escribe en un archivo si se proporciona una ruta; en otro caso se muestra en consola.
-- RN-03: El comando carga `appsettings.json` y el archivo del ambiente seleccionado.
+- RN-01: El procesamiento requiere que estén presentes los valores de configuración del cliente.
+- RN-02: La salida se guarda en un archivo si se proporciona una ruta; en otro caso se muestra en consola.
+- RN-03: Se requiere la configuración general y la correspondiente al ambiente seleccionado.
 
-#### Excepciones y casos alternativos
+#### Excepciones Y Casos Alternativos
 
-| Condición | Manejo observable | Resultado |
+| Condicion | Manejo observable | Resultado |
 | --- | --- | --- |
-| Configuración ausente o inválida | Informa un error y termina el flujo del comando | No se produce una salida cifrada confirmada |
-| Ocurre otra excepción durante el procesamiento | El comando captura la excepción e informa el error | No se confirma el cifrado |
+| Falta configuración o no es válida | Se informa un error en la consola | No se confirma una salida cifrada |
+| Ocurre otra excepción durante el procesamiento | Se informa el error en la consola | No se confirma el cifrado |
 
-### FLOW-04 Descifrar mensaje
+### FLOW-04 - Descifrar mensaje
 
 **Objetivo:** Procesar un mensaje JWE recibido y obtener su contenido.
 
-**Entrada y precondiciones:** Archivos de configuración requeridos, llaves disponibles y un JWE directo o leído desde un archivo. La salida puede especificarse como archivo.
+**Entrada y precondiciones:** Mensaje JWE directo o archivo de entrada, configuración del ambiente y llaves disponibles. Se puede indicar una ruta de salida.
 
-**Resultado:** El contenido descifrado se guarda en la ruta indicada o se muestra en consola.
+**Resultado:** El contenido obtenido se guarda en la ruta indicada o se muestra en la consola.
 
 #### Secuencia
 
@@ -141,44 +141,44 @@ sequenceDiagram
     participant CLI as Herramienta de consola
     participant FS as Sistema de archivos local
     participant JWE as Procesamiento JWE
-    Usuario->>CLI: Proporciona un JWE o una ruta de entrada
-    CLI->>FS: Lee configuración y archivos de llaves
-    CLI->>CLI: Comprueba que los datos requeridos estén presentes
+    Usuario->>CLI: Proporciona un JWE o una entrada de archivo
+    CLI->>FS: Lee la configuración y las llaves
+    CLI->>CLI: Comprueba los datos requeridos
     alt La entrada se interpreta como ruta de archivo
-        CLI->>FS: Lee y recorta el contenido del archivo
+        CLI->>FS: Lee y recorta el contenido
     else La entrada se interpreta como JWE directo
         CLI->>CLI: Recorta el valor recibido
     end
-    CLI->>JWE: Valida y descifra el mensaje
+    CLI->>JWE: Valida y procesa el mensaje
     alt Se indicó una ruta de salida
-        CLI->>FS: Guarda el contenido descifrado
+        CLI->>FS: Guarda el contenido obtenido
     else No se indicó una ruta de salida
         CLI-->>Usuario: Muestra el contenido formateado
     end
 ```
 
-#### Reglas de negocio
+#### Reglas De Negocio
 
-- RN-01: La validación exige audiencia, expiración, emisor, audiencia, firma y vigencia, además de las llaves configuradas.
+- RN-01: El procesamiento comprueba emisor, audiencia, firma y vigencia, además de requerir las llaves configuradas.
 - RN-02: El resultado se guarda en un archivo si se proporciona una ruta; en otro caso se muestra en consola.
-- RN-03: Si el token no es válido, el procesamiento informa el error; si no contiene el dato esperado, se informa que no se encontró el contenido.
+- RN-03: Si el mensaje no es válido o no contiene el dato esperado, se informa el error correspondiente.
 
-#### Excepciones y casos alternativos
+#### Excepciones Y Casos Alternativos
 
-| Condición | Manejo observable | Resultado |
+| Condicion | Manejo observable | Resultado |
 | --- | --- | --- |
-| Configuración ausente o inválida | Informa un error y termina el flujo del comando | No se confirma el descifrado |
-| Token inválido u ocurre otra excepción durante el procesamiento | El comando captura la excepción e informa el error | No se confirma el contenido descifrado |
+| Falta configuración o no es válida | Se informa un error en la consola | No se confirma el descifrado |
+| El mensaje no es válido u ocurre otra excepción durante el procesamiento | Se informa el error en la consola | No se confirma el contenido obtenido |
 
-## Flujo de datos
+## Flujo De Datos
 
-Los comandos leen opciones y archivos locales. El cifrado toma el contenido JSON y la configuración criptográfica para crear un JWE; el descifrado valida el mensaje y obtiene su contenido. Los resultados se muestran o se escriben localmente. No se observa persistencia distinta de los archivos gestionados por los comandos ni un canal de red.
+El usuario proporciona opciones y archivos locales. La herramienta lee la configuración y las llaves para generar pares de llaves o procesar mensajes JWE; los resultados se muestran o se escriben localmente. No se demuestra un canal de red en estos flujos.
 
 ```mermaid
 flowchart LR
     Usuario -->|opciones y archivos| CLI[Herramienta de consola]
     CLI -->|lee y escribe| FS[Sistema de archivos local]
-    CLI -->|solicita cifrado o descifrado| JWE[Procesamiento JWE]
+    CLI -->|solicita preparación o procesamiento| JWE[Procesamiento JWE]
     JWE -->|resultado| CLI
     CLI -->|muestra resultados| Usuario
 ```

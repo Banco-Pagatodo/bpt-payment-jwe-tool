@@ -1,8 +1,8 @@
 {
-  "governance_revision": "16ea0e623aa166009ad6086d5f4acba2c392d2e0",
+  "governance_revision": "32501c09e76f638fa5ef752e0f3d00962bd028f3",
   "incomplete": false,
   "profile": "architecture-application-contracts-v6",
   "repository": "Banco-Pagatodo/bpt-payment-jwe-tool",
-  "revision": "e6b6b6caeb626beffe6ba09e2c0bff23fdc6b96c",
+  "revision": "973d3eab5fef4848b2105c137af4b7aaadd81932",
   "schema_version": 1
 }

@@ -3,31 +3,31 @@
 
 [Volver a arquitectura](../ARCHITECTURE.md) | [README](../../README.md)
 
-## Despliegue y rollback
+## Despliegue Y Rollback
 
-El proyecto está configurado para empaquetarse como herramienta .NET y colocar el paquete en `nupkg`. La evidencia disponible no describe un workflow de publicación, despliegue remoto ni un procedimiento de rollback.
+El proyecto está configurado para empaquetarse como herramienta .NET en un directorio de salida local. No se demuestra un flujo de publicación o despliegue remoto ni un procedimiento de rollback.
 
-## Incidentes y soporte
+## Incidentes Y Soporte
 
-La herramienta informa errores de generación de llaves, cifrado y descifrado en la consola. No se observa un procedimiento operativo de recuperación ni un canal de soporte verificable.
+Los comandos informan errores de generación de llaves, configuración, cifrado y descifrado en la consola. No se demuestra un procedimiento operativo de recuperación.
 
-### Contacto de soporte
+### Contacto De Soporte
 
 No comprobable con la evidencia disponible.
 
 ## Seguridad
 
-La configuración requiere el identificador del cliente, sus llaves privadas y las llaves públicas del banco. La generación de llaves crea pares RSA y ECDSA. La operación de descifrado valida emisor, audiencia, expiración, vigencia y firma, y requiere las llaves correspondientes. El manejo seguro y la distribución de las llaves privadas quedan bajo responsabilidad del entorno que utiliza la herramienta; no se observa gestión remota de secretos.
+La configuración requiere el identificador del cliente, las llaves privadas del cliente y las llaves públicas del banco. El procesamiento de mensajes recibidos valida emisor, audiencia, firma y vigencia con las llaves configuradas. Se recomienda mantener las llaves privadas fuera del repositorio; no se demuestra una gestión remota de secretos.
 
-No se observa autenticación de red, autorización de servicios, auditoría centralizada ni controles de transporte. La herramienta procesa archivos y mensajes localmente; esto no acredita las condiciones de seguridad de los sistemas con los que se intercambian mensajes.
+No se demuestra autenticación de red, autorización de servicios, auditoría centralizada ni controles de transporte. La herramienta procesa archivos y mensajes localmente; esto no acredita las condiciones de seguridad de los sistemas con los que se intercambian mensajes.
 
 ## Observabilidad
 
-Los comandos comunican resultados y errores mediante la consola. No se observa evidencia de métricas, tracing, alertas o dashboards.
+Los comandos comunican resultados y errores mediante la consola. No se demuestra evidencia de métricas, tracing, alertas o dashboards.
 
 ## Resiliencia
 
-No se observan reintentos, circuit breakers ni mecanismos de recuperación de transporte. La herramienta depende de los archivos de configuración y llaves requeridos para procesar mensajes; el intercambio remoto queda fuera del alcance demostrado.
+No se demuestran reintentos, circuit breakers ni mecanismos de recuperación de transporte. El procesamiento depende de los archivos de configuración y las llaves requeridas; el intercambio remoto queda fuera del alcance observado.
 
 [Volver a arquitectura](../ARCHITECTURE.md)
 

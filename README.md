@@ -3,40 +3,38 @@
 
 ## Resumen Ejecutivo
 
-Herramienta de línea de comandos para preparar mensajes JWE dirigidos a los servicios de Cash-In y Cash-Out y procesar mensajes JWE recibidos. Permite generar pares de llaves, configurar los datos del cliente y cifrar o descifrar mensajes; el intercambio con los servicios bancarios ocurre fuera de la herramienta.
+Herramienta de línea de comandos para preparar mensajes JWE destinados a los servicios de Cash-In y Cash-Out y procesar mensajes JWE recibidos. Permite generar pares de llaves, guardar la configuración del cliente y cifrar o descifrar mensajes. El intercambio de mensajes con los servicios bancarios ocurre fuera del alcance demostrado de la herramienta.
 
-### Para Quién Es
+### Para Quien Es
 
-Para equipos integradores que necesitan preparar mensajes cifrados para el banco o procesar respuestas recibidas.
+Para equipos integradores que necesitan preparar mensajes cifrados para el banco o procesar mensajes recibidos.
 
 ## Funcionalidades
 
-- Generar pares de llaves RSA y ECDSA y guardarlos en un directorio indicado.
-- Configurar el identificador del cliente y las rutas de sus llaves y las llaves públicas bancarias.
-- Cifrar un archivo JSON y guardar el mensaje JWE resultante o mostrarlo en la consola.
-- Descifrar un mensaje JWE recibido y guardar el contenido o mostrarlo en la consola.
+- Generar pares de llaves RSA y ECDSA y guardarlos en un directorio local.
+- Configurar el identificador del cliente y las rutas de llaves del cliente y del banco.
+- Cifrar un archivo JSON y guardar el mensaje JWE o mostrarlo en la consola.
+- Procesar un mensaje JWE recibido y guardar el contenido obtenido o mostrarlo en la consola.
 
-## Referencia Técnica
+## Referencia Tecnica
 
-| Categoría | Tecnología / framework | Versión demostrada | Uso principal |
+| Categoria | Tecnologia / framework | Version demostrada | Uso principal |
 | --- | --- | --- | --- |
 | Lenguaje | C# | No declarada | Implementación de la herramienta |
-| Runtime | .NET | `net8.0` y `net10.0` como destinos del proyecto | Ejecución y empaquetado |
-| Interfaz CLI | System.CommandLine | `2.0.0-beta4.22272.1` | Definición de comandos y opciones |
-| JWE | Microsoft.IdentityModel.JsonWebTokens | `6.31.0` | Creación y validación de tokens |
+| Runtime | .NET | `net8.0` y `net10.0` | Ejecución y empaquetado |
+| Interfaz CLI | System.CommandLine | `2.0.0-beta4.22272.1` | Comandos y opciones |
+| JWE | Microsoft.IdentityModel.JsonWebTokens | `6.31.0` | Creación y validación de mensajes |
 
-### Documentación
+### Documentacion
 
 - [Arquitectura](docs/ARCHITECTURE.md)
 - [Gobierno del repositorio](.github/governance.yml)
-- [Comunicaciones](docs/COMMUNICATIONS.md)
-- [Infraestructura](docs/INFRASTRUCTURE.md)
-- [Dependencias](docs/DEPENDENCIES.md)
+
 ## SetUp
 
-**Prerrequisitos:** SDK de .NET compatible con uno de los destinos del proyecto y las dependencias NuGet declaradas.
+**Prerrequisitos:** SDK de .NET compatible con uno de los destinos del proyecto.
 
-### Configuración
+### Configuracion
 
 Genera las llaves del cliente en un directorio local protegido:
 
@@ -44,21 +42,19 @@ Genera las llaves del cliente en un directorio local protegido:
 dotnet run -- generate-keys --output-dir ./keys
 ```
 
-El comando `configure` requiere un identificador de cliente, las rutas a las llaves privadas del cliente y las llaves públicas del banco. Su opción `--environment` acepta `Development` o `Production` y usa `Development` si no se especifica. No incluyas llaves privadas ni credenciales en el repositorio.
+El comando `configure` requiere un identificador de cliente y las rutas a las llaves privadas del cliente y a las llaves públicas del banco. Acepta `--environment`; si se omite, usa `Development`. No incluyas llaves privadas ni credenciales en el repositorio. Antes de cifrar o descifrar, deben estar disponibles `appsettings.json`, el archivo de configuración del ambiente seleccionado y las llaves indicadas.
 
-Los comandos de cifrado y descifrado cargan `appsettings.json` y `appsettings.{environment}.json`. `configure` guarda la configuración en el archivo específico del ambiente; verifica que ambos archivos requeridos estén disponibles antes de cifrar o descifrar.
+### Instalacion Y Ejecucion
 
-### Instalación Y Ejecución
-
-Para crear el paquete local e instalar la herramienta globalmente desde el directorio configurado:
+Para empaquetar e instalar la herramienta globalmente desde el directorio de salida del paquete:
 
 ```sh
 dotnet pack
 dotnet tool install --global --add-source ./nupkg BPT.JWE.Tool
 ```
 
-Los comandos disponibles son `generate-keys`, `configure`, `encrypt` y `decrypt`. Para cifrar, `encrypt` recibe `--input` y puede recibir `--output`; para descifrar, `decrypt` recibe `--input` y puede recibir `--output`. Ambos aceptan `--environment`.
+El comando instalado es `bpt-jwe`. Sus operaciones son `generate-keys`, `configure`, `encrypt` y `decrypt`; `encrypt` y `decrypt` requieren `--input` y aceptan `--output` y `--environment`.
 
 ## Cobertura del perfil ligero
-Revisión: `e6b6b6caeb626beffe6ba09e2c0bff23fdc6b96c`. Archivos incluidos: 9 de 20 en inventario.
+Revisión: `973d3eab5fef4848b2105c137af4b7aaadd81932`. Archivos incluidos: 10 de 36 en inventario.
 <!-- documentation-engine:end -->

@@ -13,7 +13,7 @@ x-documentation-discovery:
   operations-included: 0
   records-omitted: 0
   records-deduplicated: 0
-  contract-files-examined: 8
+  contract-files-examined: 10
   contract-errors: 0
   contract-unresolved: 0
   http-inventory-incomplete: false
